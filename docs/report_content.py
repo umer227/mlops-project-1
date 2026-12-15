@@ -472,6 +472,7 @@ SECTIONS = [
             },
             {
                 "title": "Conclusion",
+                "figures": [("web32_github_repo.png", "Final GitHub repository https://github.com/umer227/mlops-project-1")],
                 "explanation": (
                     "The project implements every component of the assignment: app.py, requirements.txt, "
                     "Dockerfile, Jenkinsfile, .gitignore, .dockerignore and the .dk virtual environment, plus the "
