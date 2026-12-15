@@ -1,7 +1,7 @@
 """Build the assignment report (DOCX, then PDF through Microsoft Word).
 
-Usage:  .venv\\Scripts\\python.exe docs\\tools\\build_report.py
-Output: docs\\report\\MLOps_Project_3_K8s_Deployment.docx / .pdf
+Usage:  .dk\\Scripts\\python.exe docs\\tools\\build_report.py
+Output: docs\\report\\MLOps_Project_1_Flask_CICD.docx / .pdf
 """
 import sys
 from pathlib import Path
@@ -22,12 +22,9 @@ TRIMMED = OUT / "_img"
 sys.path.insert(0, str(DOCS))
 import report_content as C  # noqa: E402
 
-NAME = "MLOps_Project_3_K8s_Deployment"
+NAME = "MLOps_Project_1_Flask_CICD"
 # browser screenshots are listed here; everything else is a PowerShell console window
-WEB_SHOTS = {"fig12_kfp_ui_home.png", "fig15_kfp_experiment.png", "fig16_kfp_run_graph.png", "fig17_kfp_artifacts.png",
-             "fig20_kfp_run_graph_register.png", "fig23_mlflow_experiment.png", "fig24_mlflow_registered_model.png",
-             "fig25_mlflow_model_version.png", "fig32_jenkins_stage_view.png", "fig33_jenkins_console.png",
-             "fig35_mlflow_versions_after_cicd.png"}
+WEB_SHOTS = set()   # browser screenshots are the files whose name starts with "web"
 
 
 def trim_console(src: Path) -> Path:
@@ -35,7 +32,7 @@ def trim_console(src: Path) -> Path:
     im = Image.open(src).convert("RGB")
     w, h = im.size
     px = im.load()
-    if src.name in WEB_SHOTS or src.name.startswith("web_"):          # browser screenshot
+    if src.name in WEB_SHOTS or src.name.startswith("web"):          # browser screenshot
         return trim_light(im, src.name)
     top, right_margin, bottom_margin = 32, 30, 20          # title bar / scrollbars
     last, right = top, 0
@@ -159,6 +156,9 @@ def build():
             for f, cap in st.get("figures", []):
                 fig += 1
                 figure(doc, fig, f, cap)
+            if st.get("bullets"):
+                for b in st["bullets"]:
+                    doc.add_paragraph(b, style="List Bullet")
             if st.get("explanation"):
                 label(doc, "Explanation:")
                 doc.add_paragraph(st["explanation"]).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
