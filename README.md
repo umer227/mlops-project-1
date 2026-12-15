@@ -39,6 +39,12 @@ Report: [`docs/report/MLOps_Project_1_Flask_CICD.pdf`](docs/report/MLOps_Project
 
 Run everything in Windows PowerShell from the project folder (`cd "D:\mlops project 1"`).
 
+To run the whole workflow in one go (tools, venv, train, tests, Docker check, Jenkins, deployed app):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-project.ps1
+```
+
 ### 1. Local development (`.dk` virtual environment)
 
 ```powershell
