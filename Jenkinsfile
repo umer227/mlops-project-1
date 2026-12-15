@@ -34,9 +34,8 @@ pipeline {
             steps {
                 sh '''
                     python3 -m venv .dk
-                    . .dk/bin/activate
-                    pip install -q --disable-pip-version-check -r requirements.txt
-                    pytest -q --junitxml=test-results.xml
+                    .dk/bin/pip install -q --disable-pip-version-check -r requirements.txt
+                    .dk/bin/pytest -v --junitxml=test-results.xml
                 '''
             }
             post { always { junit 'test-results.xml' } }
@@ -44,7 +43,7 @@ pipeline {
 
         stage('Train Model') {
             steps {
-                sh '. .dk/bin/activate && python train.py'
+                sh '.dk/bin/python train.py'
                 archiveArtifacts artifacts: 'model/metrics.json', fingerprint: true
             }
         }
@@ -112,7 +111,7 @@ pipeline {
                 sh '''
                     docker rm -f ${APP_CONTAINER} >/dev/null 2>&1 || true
                     docker run -d --name ${APP_CONTAINER} --restart unless-stopped \
-                        --network ${NET} --memory 256m \
+                        --network ${NET} --memory 384m \
                         -p 127.0.0.1:${APP_PORT}:5000 \
                         ${REGISTRY}/${IMAGE}:${BUILD_NUMBER}
                 '''

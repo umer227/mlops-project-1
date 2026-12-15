@@ -23,6 +23,7 @@ def test_welcome_message(client):
     r = client.get("/")
     assert r.status_code == 200
     assert b"Welcome M. Umer to this MLOPS Class." in r.data
+    assert b"test accuracy 0.9" in r.data
 
 
 def test_health(client):

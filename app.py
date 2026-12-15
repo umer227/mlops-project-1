@@ -4,6 +4,7 @@ GET  /         -> welcome page ("Welcome M. Umer to this MLOPS Class.")
 GET  /health   -> JSON health check (used by Docker HEALTHCHECK and Jenkins smoke test)
 POST /predict  -> Iris model wrapped in the Flask API
 """
+import json
 import os
 from pathlib import Path
 
@@ -17,6 +18,14 @@ MODEL_PATH = Path(os.getenv("MODEL_PATH", Path(__file__).resolve().parent / "mod
 
 app = Flask(__name__)
 _bundle = None
+
+
+def get_accuracy():
+    """Test accuracy written by train.py (shown on the home page)."""
+    metrics = MODEL_PATH.parent / "metrics.json"
+    if metrics.exists():
+        return json.loads(metrics.read_text()).get("accuracy")
+    return None
 
 
 def get_model():
@@ -43,6 +52,7 @@ PAGE = """<!doctype html>
 <table>
  <tr><td>Student</td><td>M. Umer (SAP ID 70154603)</td></tr>
  <tr><td>Course</td><td>MLOps, The University of Lahore</td></tr>
+ <tr><td>Model</td><td>Iris RandomForest, test accuracy {{ accuracy }}</td></tr>
  <tr><td>Container</td><td>{{ host }}</td></tr>
 </table>
 <h3>API</h3>
@@ -55,7 +65,7 @@ PAGE = """<!doctype html>
 def index():
     return render_template_string(PAGE, message=WELCOME_MESSAGE, version=APP_VERSION,
                                   model_state="loaded" if get_model() else "not found",
-                                  host=os.getenv("HOSTNAME", "local"))
+                                  accuracy=get_accuracy(), host=os.getenv("HOSTNAME", "local"))
 
 
 @app.get("/health")
