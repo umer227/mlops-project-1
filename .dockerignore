@@ -1,0 +1,20 @@
+# Files Docker should NOT send to the build context
+.dk/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.gitignore
+.dockerignore
+Jenkinsfile
+jenkins/
+scripts/
+docs/
+tests/
+model/
+*.joblib
+*.md
+.env
+*.log

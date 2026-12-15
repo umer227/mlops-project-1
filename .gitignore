@@ -1,0 +1,40 @@
+# Python virtual environment (.dk = local dev venv of this project)
+.dk/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model binaries / outputs (rebuilt by train.py and in the Docker build)
+model/
+*.joblib
+*.pkl
+
+# Secrets and credentials - never commit
+.env
+*.env
+*.pem
+*.key
+kubeconfig
+**/.kube/
+secrets/
+credentials*.json
+
+# Jenkins state (lives in Docker volume p1-jenkins-home, never in Git)
+jenkins_home/
+
+# Large data
+data/
+*.csv
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Report build cache
+docs/report/_img/
+~$*
